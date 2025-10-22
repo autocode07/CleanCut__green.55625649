@@ -1,0 +1,3 @@
+django
+testtools
+-r requirements.txt

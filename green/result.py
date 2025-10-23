@@ -52,23 +52,21 @@ class ProtoTest:
     """
 
     def __init__(self, test=None):
-        self.module = ""
-        self.class_name = ""
-        self.method_name = ""
-        self.docstr_part = ""
         self.subtest_part = ""
-        self.test_time = "0.0"
-        # We need to know that this is a doctest, because doctests are very
-        # different than regular test cases in many ways, so they get special
-        # treatment inside and outside of this class.
-        self.is_doctest = False
-        # Teardown handling is a royal mess
-        self.is_class_or_module_teardown_error = False
 
         # Is this a subtest?
         if getattr(test, "_subDescription", None):
             self.subtest_part = " " + test._subDescription()
             test = test.test_case
+        # Teardown handling is a royal mess
+        self.is_class_or_module_teardown_error = False
+        self.class_name = ""
+        self.module = ""
+        # We need to know that this is a doctest, because doctests are very
+        # different than regular test cases in many ways, so they get special
+        # treatment inside and outside of this class.
+        self.is_doctest = False
+        self.test_time = "0.0"
 
         # Is this a DocTest?
         if isinstance(test, DocTestCase):
@@ -102,6 +100,8 @@ class ProtoTest:
                         break
                     doc_segments.append(line)
             self.docstr_part = " ".join(doc_segments)
+        self.docstr_part = ""
+        self.method_name = ""
 
     def __eq__(self, other):
         return self.__hash__() == other.__hash__()

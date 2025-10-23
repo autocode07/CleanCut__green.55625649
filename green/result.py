@@ -381,7 +381,7 @@ class ProtoTestResult(BaseTestResult):
                 self.addError(subtest, err)
 
 
-class GreenTestResult(BaseTestResult):
+class GreenTestResult():
     """
     Aggregates test results and outputs them to a stream.
     """
